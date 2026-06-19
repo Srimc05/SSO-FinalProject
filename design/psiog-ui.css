@@ -1,0 +1,330 @@
+/* ═══════════════════════════════════════════════════════════════
+   PSIOG UI — framework-agnostic component classes
+   Use psiog-* classes in any stack (React, Vue, plain HTML).
+   All values come from tokens.css — never hardcode here.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Base reset for interactive elements ─────────────────────── */
+.psiog-btn,
+.psiog-input,
+.psiog-select,
+.psiog-textarea {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ════════════════════════════════════════
+   BUTTON
+   ════════════════════════════════════════ */
+.psiog-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-body-lg);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease,
+              box-shadow 0.15s ease;
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+}
+
+.psiog-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.psiog-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* primary */
+.psiog-btn-primary {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+.psiog-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+.psiog-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* secondary */
+.psiog-btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+}
+.psiog-btn-secondary:hover:not(:disabled) {
+  background: var(--color-primary-light);
+}
+.psiog-btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* cta — ONE per screen */
+.psiog-btn-cta {
+  background: var(--color-accent);
+  color: var(--color-text);
+}
+.psiog-btn-cta:hover:not(:disabled) {
+  background: var(--color-accent-dark);
+}
+.psiog-btn-cta:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* ghost */
+.psiog-btn-ghost {
+  background: transparent;
+  color: var(--color-primary);
+}
+.psiog-btn-ghost:hover:not(:disabled) {
+  background: var(--color-primary-light);
+}
+
+/* icon-only (IconButton) */
+.psiog-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.psiog-icon-btn:hover { background: var(--color-primary-light); color: var(--color-primary); }
+.psiog-icon-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* spinner (used inside loading btn) */
+.psiog-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: psiog-spin 0.65s linear infinite;
+  flex-shrink: 0;
+}
+.psiog-btn-cta .psiog-spinner {
+  border: 2px solid rgba(13,31,30,.2);
+  border-top-color: var(--color-text);
+}
+
+@keyframes psiog-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psiog-spinner { animation: none; opacity: .5; }
+  .psiog-btn { transition: none; }
+}
+
+/* ════════════════════════════════════════
+   CARD
+   ════════════════════════════════════════ */
+.psiog-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ════════════════════════════════════════
+   BADGE / STATUS BADGE
+   ════════════════════════════════════════ */
+.psiog-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: 100px;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+}
+
+.psiog-status-active   { background: var(--status-active-bg);   color: var(--status-active);   }
+.psiog-status-pending  { background: var(--status-pending-bg);  color: var(--status-pending);  }
+.psiog-status-inactive { background: var(--status-inactive-bg); color: var(--status-inactive); }
+.psiog-status-failed   { background: var(--status-failed-bg);   color: var(--status-failed);   }
+
+/* ════════════════════════════════════════
+   FORM — Field / Input / Select / Textarea
+   ════════════════════════════════════════ */
+.psiog-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.psiog-label {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  color: var(--color-text);
+}
+
+.psiog-input,
+.psiog-select,
+.psiog-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-body-lg);
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: border-color 0.15s;
+}
+
+.psiog-input:focus,
+.psiog-select:focus,
+.psiog-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.psiog-input--error {
+  border-color: var(--status-failed);
+}
+
+.psiog-input-error-msg {
+  font-size: var(--fs-small);
+  color: var(--status-failed);
+}
+
+.psiog-textarea {
+  min-height: 96px;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+}
+
+/* ════════════════════════════════════════
+   TABLE
+   ════════════════════════════════════════ */
+.psiog-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-table);
+}
+.psiog-table thead tr {
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+}
+.psiog-table thead th {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.psiog-table tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: background 0.1s;
+}
+.psiog-table tbody tr:hover {
+  background: var(--color-primary-light);
+}
+.psiog-table tbody tr[aria-selected="true"] {
+  background: var(--color-primary-light);
+}
+.psiog-table tbody td {
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text);
+}
+
+/* ════════════════════════════════════════
+   LOADER
+   ════════════════════════════════════════ */
+.psiog-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+.psiog-loader-ring {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: psiog-spin 0.75s linear infinite;
+}
+.psiog-loader-text {
+  font-size: var(--fs-body);
+  color: var(--color-text-muted);
+}
+
+/* ════════════════════════════════════════
+   EMPTY STATE
+   ════════════════════════════════════════ */
+.psiog-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-5);
+  text-align: center;
+}
+.psiog-empty-icon {
+  color: var(--color-text-muted);
+}
+.psiog-empty-title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+.psiog-empty-desc {
+  font-size: var(--fs-body-lg);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ════════════════════════════════════════
+   MODAL
+   ════════════════════════════════════════ */
+.psiog-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(13,31,30,.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: var(--space-5);
+}
+.psiog-modal {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 480px;
+  padding: var(--space-6);
+  position: relative;
+}
+.psiog-modal-close {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+}

@@ -1,0 +1,71 @@
+/* ═══════════════════════════════════════════════════════════════
+   PSIOG Design Tokens — single source of truth
+   Never reference a raw color / spacing / radius value elsewhere.
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Brand ──────────────────────────────────────────────────── */
+  --color-primary:       #07514D;
+  --color-primary-dark:  #054340;
+  --color-primary-light: #E8F5F4;
+  --color-accent:        #D6DF27;
+  --color-accent-dark:   #BCC61F;
+
+  /* ── Surface ────────────────────────────────────────────────── */
+  --color-surface:   #FFFFFF;
+  --color-surface-2: #F4F7F6;
+
+  /* ── Text ───────────────────────────────────────────────────── */
+  --color-text:       #0D1F1E;
+  --color-text-muted: #5C7272;
+
+  /* ── Border ─────────────────────────────────────────────────── */
+  --color-border: #D1DDD9;
+
+  /* ── Status ─────────────────────────────────────────────────── */
+  --status-active:      #07514D;
+  --status-active-bg:   #E8F5F4;
+  --status-pending:     #D97706;
+  --status-pending-bg:  #FEF3C7;
+  --status-inactive:    #64748B;
+  --status-inactive-bg: #F1F5F9;
+  --status-failed:      #DC2626;
+  --status-failed-bg:   #FEE2E2;
+
+  /* ── Spacing (4 · 8 · 12 · 16 · 24 · 32 · 48 · 64) ─────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ── Radius ──────────────────────────────────────────────────── */
+  --radius-sm: 8px;   /* buttons, inputs */
+  --radius-md: 12px;  /* cards */
+  --radius-lg: 16px;  /* modals */
+
+  /* ── Typography ──────────────────────────────────────────────── */
+  --fs-h1:       32px;
+  --fs-kpi:      28px;
+  --fs-h2:       20px;
+  --fs-body-lg:  16px;
+  --fs-body:     14px;
+  --fs-table:    13px;
+  --fs-small:    12px;
+  --fs-caption:  11px;
+
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* ── Elevation ───────────────────────────────────────────────── */
+  --shadow-sm: 0 1px 3px rgba(7,81,77,.08), 0 1px 2px rgba(7,81,77,.04);
+  --shadow-md: 0 4px 16px rgba(7,81,77,.10);
+  --shadow-lg: 0 8px 32px rgba(7,81,77,.14);
+
+  /* ── Focus ───────────────────────────────────────────────────── */
+  --focus-ring: 0 0 0 3px rgba(7,81,77,.25);
+}
